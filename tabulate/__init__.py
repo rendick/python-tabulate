@@ -228,6 +228,11 @@ def _html_row_with_attrs(celltag, unsafe, cell_values, colwidths, colaligns):
     return rowhtml
 
 
+def _bbcode_row(celltag, cell_values, colwidths, colaligns):
+    cells = "".join(f"[{celltag}]{c.strip()}[/{celltag}]" for c in cell_values)
+    return f"[tr]{cells}[/tr]"
+
+
 def _moin_row_with_attrs(celltag, cell_values, colwidths, colaligns, header=""):
     alignment = {
         "left": '<style="text-align: left;">',
@@ -613,6 +618,16 @@ _table_formats = {
         headerrow=partial(_moin_row_with_attrs, "||", header="'''"),
         datarow=partial(_moin_row_with_attrs, "||"),
         padding=1,
+        with_header_hide=None,
+    ),
+    "bbcode": TableFormat(
+        lineabove=Line("[table]", "", "", ""),
+        linebelowheader=None,
+        linebetweenrows=None,
+        linebelow=Line("[/table]", "", "", ""),
+        headerrow=partial(_bbcode_row, "th"),
+        datarow=partial(_bbcode_row, "td"),
+        padding=0,
         with_header_hide=None,
     ),
     "html": TableFormat(

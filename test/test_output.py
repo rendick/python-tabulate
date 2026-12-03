@@ -2559,6 +2559,33 @@ def test_mediawiki_headerless():
     assert_equal(expected, result)
 
 
+def test_bbcode():
+    expected = "\n".join(
+        [
+            "[table]",
+            "[tr][th]strings[/th][th]numbers[/th][/tr]",
+            "[tr][td]spam[/td][td]41.9999[/td][/tr]",
+            "[tr][td]eggs[/td][td]451[/td][/tr]",
+            "[/table]",
+        ]
+    )
+    result = tabulate(_test_table, _test_table_headers, tablefmt="bbcode")
+    assert_equal(expected, result)
+
+
+def test_bbcode_headerless():
+    expected = "\n".join(
+        [
+            "[table]",
+            "[tr][td]spam[/td][td]41.9999[/td][/tr]",
+            "[tr][td]eggs[/td][td]451[/td][/tr]",
+            "[/table]",
+        ]
+    )
+    result = tabulate(_test_table, tablefmt="bbcode")
+    assert_equal(expected, result)
+
+
 def test_moinmoin():
     "Output: moinmoin with headers"
     expected = "\n".join(
